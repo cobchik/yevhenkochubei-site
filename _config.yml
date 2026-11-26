@@ -4,6 +4,10 @@ url: "https://yevhenkochubei.com.ua"
 baseurl: ""
 lang: uk
 locale: uk_UA
+# Ціна консультації (грн) — ОДНЕ місце для зміни: блок ціни, розмітка, статті.
+# Окремо вручну: опис сторінки kontakty.md (description у шапці файлу).
+consultation_price: 2200
+
 google_analytics: "G-PP5ML4BXJX"
 
 # --- Для пошуку й соцмереж (jekyll-seo-tag) ---
