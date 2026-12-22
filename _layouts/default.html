@@ -36,7 +36,19 @@
     // Кліки по посиланнях з data-ga-event (напр. запис на співбесіду в групу)
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[data-ga-event]');
-      if (a) gtag('event', a.getAttribute('data-ga-event'), { channel: a.getAttribute('data-ga-channel') });
+      if (a) {
+        gtag('event', a.getAttribute('data-ga-event'), { channel: a.getAttribute('data-ga-channel') });
+        return;
+      }
+      // Звернення поза формою: Telegram, Instagram, пошта → contact_click.
+      // Телефони кризових ліній навмисно НЕ рахуємо.
+      var link = e.target.closest && e.target.closest('a[href]');
+      if (!link) return;
+      var href = link.getAttribute('href');
+      var channel = /^https?:\/\/(www\.)?t\.me\/yevhenkochubei/.test(href) ? 'telegram'
+        : /^https?:\/\/((www\.)?instagram\.com|ig\.me\/m)\/yevhenkochubei/.test(href) ? 'instagram'
+        : /^mailto:/.test(href) ? 'email' : null;
+      if (channel) gtag('event', 'contact_click', { channel: channel });
     });
   </script>
   {% endif %}
