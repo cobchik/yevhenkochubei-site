@@ -6,6 +6,7 @@ permalink: /samodopomoga/test-depresiya/
 test_name: PHQ-9
 tally_id: EkXdDB
 after_test: after-test/depresiya.html
+about_test: about-test/phq-9.html
 summary: "Як часто вас турбували типові прояви депресії останні два тижні."
 questions: 9
 minutes: 3

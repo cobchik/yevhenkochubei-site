@@ -6,6 +6,7 @@ permalink: /samodopomoga/test-tryvozhnist/
 test_name: GAD-7
 tally_id: obAbZx
 after_test: after-test/tryvozhnist.html
+about_test: about-test/gad-7.html
 summary: "Наскільки тривога впливала на вас останні два тижні."
 questions: 7
 minutes: 2

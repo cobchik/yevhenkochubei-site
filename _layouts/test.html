@@ -23,7 +23,7 @@ layout: default
             title="{{ page.title }}"></iframe>
   </div>
   {% if page.after_test %}{% include {{ page.after_test }} %}{% endif %}
-  <a class="btn" href="{{ '/kontakty/' | relative_url }}">Записатись на консультацію</a>
+  {% include after-test/konsultatsiya.html %}
   {% if page.attribution %}
   <p class="post-meta test-attribution">
     {{ page.attribution }}
@@ -35,5 +35,11 @@ layout: default
 <section class="section">
   {% include crisis.html %}
 </section>
+
+{% if page.about_test %}
+<section class="section">
+  {% include {{ page.about_test }} %}
+</section>
+{% endif %}
 
 <script async src="https://tally.so/widgets/embed.js"></script>
